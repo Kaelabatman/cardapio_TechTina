@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechTina — Sistema de Pedidos da Cantina</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="storage.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <header>
+    <div class="container navPrincipal">
+      <div class="marcaSistema">
+        <div class="logoSistema">🥪</div>
+        <h1>TechTina — Sistema de Pedidos da Cantina</h1>
+      </div>
+
+      <div class="acoesNav">
+        <a class="botao" href="#secLogin">Entrar</a>
+        <a class="botao botaoPrimario" href="#secPesquisa">Novo Pedido</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="secaoHero">
+      <div class="cartaoHero">
+        <span class="selo">🍊 Equipe TechTina: Bernardo, Guilherme, Izadora, Pedro e Rafaela</span>
+        <h2>Peça seus lanches de forma rápida e prática</h2>
+        <p class="textoMutado">
+          Faça login, escolha seu <strong>lanche</strong>, selecione o <strong>horário de retirada</strong> e acompanhe
+          seu pedido em tempo real!
+        </p>
+
+        <section id="avisosCantina" class="avisos-cantina">
+          <h2>📢 Avisos Importantes da Cantina</h2>
+          <ul id="listaAvisos"></ul>
+        </section>
+
+        <form class="formRapido" data-obsoleto="true">
+          <select name="recurso">
+            <option value="">— Escolha seu lanche —</option>
+            <option>Pão de queijo</option>
+            <option>Coxinha</option>
+            <option>Sanduíche natural de presunto</option>
+            <option>Suco de laranja</option>
+            <option>Guaraná Pequeno</option>
+            <option>Pure de Batata</option>
+            <option>Strogonoff</option>
+            <option>Bauru</option>
+            <option>Coca-Cola</option>
+          </select>
+          <input class="entrada" name="data" type="date" placeholder="Data">
+          <input class="entrada" name="inicio" type="time" placeholder="Início">
+          <input class="entrada" name="fim" type="time" placeholder="Fim">
+          <button class="botao botaoPrimario" type="submit">Fazer Pedido</button>
+        </form>
+      </div>
+
+      <div class="cartaoHero">
+  <h3>Status do sistema — <strong>TechTina BETA v3.0</strong></h3>
+  <p class="textoMutado">Ambiente <strong>DEMO</strong>. Agora com validações avançadas, conflitos por horário e persistência real.</p>
+
+  <ul class="textoMutado">
+    <li>✅ <strong>Login com persistência de sessão</strong> (volta automática após refresh)</li>
+    <li>✅ <strong>Modo Administrador</strong> (Tio/Tia/Admin) com aprovação e rejeição de pedidos</li>
+    <li>✅ <strong>Banco de dados local (localStorage)</strong> com estrutura real de recursos, usuários e pedidos</li>
+    <li>✅ <strong>Histórico completo de pedidos</strong> — com ordenação inteligente</li>
+    <li>✅ <strong>Janela de conflito de 5 minutos</strong> para evitar reservas simultâneas</li>
+    <li>✅ <strong>Toast atualizado</strong> — estados: sucesso, aviso e erro</li>
+    <li>🆕 <strong>Validação de datas especiais:</strong> feriados, finais de semana e dias passados</li>
+    <li>🆕 <strong>Validação de horário comercial</strong> — cantina aberta apenas das 7h às 18h</li>
+    <li>🆕 <strong>Avisos importantes da cantina</strong> — área dinâmica com feriados, lembretes e eventos</li>
+    <li>🆕 <strong>Cancelamento de pedidos aprimorado</strong> — sem recancelamento</li>
+    <li>🆕 <strong>Admin pode aprovar ou rejeitar pedidos pendentes</strong> diretamente na lista</li>
+    <li>🆕 <strong>Interface refinada e mais acessível</strong> — aria-live, aria-current e aria-invalid</li>
+    <li>🍊 <strong>Equipe TechTina:</strong> Bernardo, Guilherme, Izadora, Pedro e Rafaela</li>
+  </ul>
+
+  <h4 class="textoMutado" style="margin-top: 1em;">🧃 Próximas etapas — Sprint 04:</h4>
+  <ul class="textoMutado">
+    <li>📦 Integração com <strong>banco de dados MySQL real</strong> — persistência definitiva</li>
+    <li>📊 Dashboard administrativo com <strong>gráficos de vendas</strong>, itens mais pedidos e horários de pico</li>
+    <li>💳 Sistema de <strong>pagamentos simulados</strong> (Pix e Cartão) integrado ao pedido</li>
+    <li>🔐 <strong>Criptografia de senha</strong> + sessão segura</li>
+    <li>🧑‍💻 Permissões avançadas (cliente / admin / atendente)</li>
+    <li>🍽️ Gestão de estoque com <strong>quantidades e baixa automática</strong></li>
+    <li>📱 <strong>TechTina Pocket (modo mobile)</strong> totalmente otimizado</li>
+    <li>🔔 <strong>Notificações push</strong> — alertas em tempo real para novos pedidos</li>
+    <li>🌐 API pública do cardápio — para integração com apps externos</li>
+    <li>🔄 <strong>Backup em nuvem</strong> — sincronização entre dispositivos</li>
+  </ul>
+</div>
+
+    </section>
+
+    <section class="gradeEntidades">
+      <article class="cartao">
+        <h3>Cliente</h3>
+        <p class="textoMutado">Cadastro, login e acompanhamento de pedidos realizados na cantina.</p>
+      </article>
+      <article class="cartao">
+        <h3>Lanche</h3>
+        <p class="textoMutado">Cardápio da cantina com opções variadas e disponibilidade por horário.</p>
+      </article>
+      <article class="cartao">
+        <h3>Pedido</h3>
+        <p class="textoMutado">Criação, confirmação e cancelamento com controle de tempo e status.</p>
+      </article>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="secLogin" class="cartao" aria-labelledby="titLogin">
+      <h2 id="titLogin">Acesso ao Sistema</h2>
+      <form id="formLogin" class="grade">
+        <label>
+          Usuário
+          <input id="campoUsuario" name="usuario" autocomplete="username" required>
+        </label>
+        <label>
+          Senha
+          <input id="campoSenha" name="senha" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="botao botaoPrimario" type="submit">Entrar</button>
+        <p class="textoMutado">Dica: qualquer nome e senha com 4+ caracteres funcionam (simulação).</p>
+      </form>
+    </section>
+
+    <!-- PESQUISA DE LANCHES -->
+    <section id="secPesquisa" class="cartao" aria-labelledby="titPesquisa">
+      <h2 id="titPesquisa">Escolher lanche e horário</h2>
+      <form id="formPesquisa" class="grade duas">
+        <label>
+          Lanche
+          <select id="campoRecurso" name="recurso" required>
+            <option value="">— Escolha seu lanche —</option>
+            <option>Pão de queijo</option>
+            <option>Coxinha</option>
+            <option>Sanduíche natural de presunto</option>
+            <option>Suco de laranja</option>
+            <option>Guaraná Pequeno</option>
+            <option>Pure de Batata</option>
+            <option>Strogonoff</option>
+            <option>Bauru</option>
+            <option>Coca-Cola</option>
+          </select>
+        </label>
+        <label>
+          Data
+          <input id="campoData" name="data" type="date" required>
+        </label>
+        <label>
+          Horário
+          <input id="campoHora" name="hora" type="time" required>
+        </label>
+        <button class="botao botaoPrimario" type="submit">Pesquisar disponibilidade</button>
+      </form>
+    </section>
+
+    <!-- SOLICITAÇÃO -->
+    <section id="secSolicitar" class="cartao" aria-labelledby="titSolicitar">
+      <h2 id="titSolicitar">Confirmar pedido</h2>
+      <form id="formSolicitar" class="grade">
+        <label>
+          Observações
+          <input id="campoJustificativa" name="justificativa" placeholder="Ex: sem maionese, bebida gelada..." required>
+        </label>
+        <button class="botao botaoPrimario" type="submit">Finalizar Pedido</button>
+      </form>
+      <p class="textoMutado">Pedidos de funcionários (contendo "Tio/Tia") são aprovados automaticamente.</p>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section id="secHistorico" class="cartao" aria-labelledby="titHistorico">
+      <h2 id="titHistorico">Meus pedidos</h2>
+      <ul id="listaReservas" class="lista" aria-live="polite"></ul>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="secDashboard" class="cartao" aria-labelledby="titDashboard" style="display: none;">
+      <h2 id="titDashboard">📊 Dashboard Administrativo</h2>
+      
+      <div class="dashboard-grid">
+        <div class="metrica-card">
+          <div class="metrica-icon">📈</div>
+          <div class="metrica-info">
+            <h3>Pedidos Hoje</h3>
+            <span class="metrica-valor" id="pedidosHoje">0</span>
+            <span class="metrica-variacao positiva">+0%</span>
+          </div>
+        </div>
+        
+        <div class="metrica-card">
+          <div class="metrica-icon">💰</div>
+          <div class="metrica-info">
+            <h3>Receita Total</h3>
+            <span class="metrica-valor" id="receitaTotal">R$ 0,00</span>
+            <span class="metrica-variacao">Hoje</span>
+          </div>
+        </div>
+        
+        <div class="metrica-card">
+          <div class="metrica-icon">⏳</div>
+          <div class="metrica-info">
+            <h3>Pendentes</h3>
+            <span class="metrica-valor" id="pedidosPendentes">0</span>
+            <span class="metrica-variacao negativa">Aprovar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-acoes">
+        <h3>Ações Rápidas</h3>
+        <div class="acoes-grid">
+          <button class="botao acao-btn" onclick="Dashboard.verPedidosPendentes()">
+            📋 Ver Pedidos Pendentes
+          </button>
+          <button class="botao acao-btn" onclick="Dashboard.gerenciarCardapio()">
+            🍽️ Gerenciar Cardápio
+          </button>
+          <button class="botao acao-btn" onclick="Dashboard.gerarRelatorio()">
+            📊 Gerar Relatório
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <small class="textoMutado">
+          🍊 TechTina — Sistema de Pedidos da Cantina Escolar · Sprint 03 · localStorage → Conflitos → Login melhorado → Pedido efetuado
+        </small>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="modalLogin">
+    <div class="conteudoModal">
+      <header>
+        <h3>Entrar</h3>
+        <p class="textoMutado">Protótipo visual — autenticação real em versão futura.</p>
+      </header>
+      <form method="dialog">
+        <input class="entrada" type="email" placeholder="E-mail" required>
+        <input class="entrada" type="password" placeholder="Senha" required>
+        <div style="display:flex; gap:10px; justify-content:flex-end">
+          <button class="botao" value="cancelar">Cancelar</button>
+          <button class="botao botaoPrimario" value="entrar">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,866 @@
+/* =========================
+   Cantina TechTina 🍊 – 3DS
+   Equipe: Bernardo Rodrigues, Guilherme Sayd,
+   Pedro Portela, Izadora Rodrigues e Rafaela Kotula
+   ========================= */
+
+/* --- VARIÁVEIS DE COR --- */
+:root {
+  --verde: #2e8b57;
+  --verde-claro: #4dbd73;
+  --laranja: #f97316;
+  --laranja-claro: #ffb366;
+  --creme: #fffaf3;
+  --branco: #ffffff;
+  --cinza: #555;
+  --sombra: rgba(0, 0, 0, 0.1);
+}
+
+/* --- REGRAS GERAIS --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, var(--creme) 0%, #fff 100%);
+  color: var(--cinza);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* --- CABEÇALHO --- */
+header {
+  background: var(--branco);
+  border-bottom: 4px solid var(--laranja);
+  box-shadow: 0 3px 10px var(--sombra);
+  padding: 0.8rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  margin: auto;
+}
+
+.marcaSistema {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marcaSistema .logoSistema {
+  font-size: 1.6rem;
+  background: var(--laranja);
+  color: var(--branco);
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+header h1 {
+  color: var(--verde);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.acoesNav a {
+  text-decoration: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.acoesNav .botao {
+  color: var(--verde);
+  border-color: var(--verde);
+}
+
+.acoesNav .botao:hover {
+  background: var(--verde);
+  color: var(--branco);
+}
+
+.acoesNav .botaoPrimario {
+  background: var(--laranja);
+  color: var(--branco);
+}
+
+.acoesNav .botaoPrimario:hover {
+  background: var(--laranja-claro);
+}
+
+/* Menu ativo */
+.acoesNav a.ativo {
+  background: linear-gradient(90deg, var(--laranja) 0%, var(--verde) 100%);
+  color: white;
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+main.container {
+  width: 90%;
+  margin: 2rem auto;
+}
+
+.avisos-cantina {
+  background-color: #fffaf2;
+  border: 2px solid #ff9d00;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 30px auto;
+  max-width: 700px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.avisos-cantina h2 {
+  color: #ff6f00;
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+}
+
+.avisos-cantina ul {
+  list-style: none;
+  padding: 0;
+}
+
+.avisos-cantina li {
+  background-color: #fff5e6;
+  border-left: 6px solid #4caf50;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #333;
+  transition: transform 0.2s ease;
+}
+
+.avisos-cantina li:hover {
+  transform: scale(1.02);
+  background-color: #fff0d9;
+}
+
+/* --- CARTÕES --- */
+.cartao,
+.cartaoHero {
+  background: var(--branco);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px var(--sombra);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: 0.3s ease;
+}
+
+.cartao:hover,
+.cartaoHero:hover {
+  transform: scale(1.01);
+}
+
+.cartaoHero {
+  flex: 1;
+}
+
+.secaoHero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.selo {
+  background: var(--laranja-claro);
+  color: var(--branco);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+h2,
+h3 {
+  color: var(--verde);
+  margin-bottom: 0.8rem;
+}
+
+.textoMutado {
+  color: #777;
+  font-size: 0.95rem;
+}
+
+/* --- FORMULÁRIOS --- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+label {
+  font-weight: 600;
+  color: var(--verde);
+}
+
+input,
+select,
+textarea {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.6rem;
+  font-size: 1rem;
+  transition: 0.2s ease;
+  background: #fffdf8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--laranja);
+  outline: none;
+  background: #fff9f2;
+}
+
+/* Estados de formulário */
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: #e53935 !important;
+  background: #fff5f5 !important;
+}
+
+/* --- BOTÕES --- */
+.botao,
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botaoPrimario,
+button[type="submit"] {
+  background: linear-gradient(90deg, var(--laranja) 0%, var(--verde) 100%);
+  color: var(--branco);
+}
+
+.botaoPrimario:hover,
+button[type="submit"]:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+button {
+  background: var(--verde);
+  color: var(--branco);
+}
+
+button:hover {
+  background: var(--verde-claro);
+}
+
+/* --- GRADE ENTIDADES --- */
+.gradeEntidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.gradeEntidades .cartao {
+  border-top: 5px solid var(--laranja);
+}
+
+/* --- HISTÓRICO MELHORADO --- */
+#listaReservas {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+/* Item de reserva moderno */
+.item-reserva {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.2rem;
+  border-left: 5px solid var(--verde);
+  background: #fdfdfd;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px var(--sombra);
+  transition: all 0.3s ease;
+  gap: 1.5rem;
+}
+
+.item-reserva:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.item-reserva[data-status="cancelada"] {
+  border-left-color: #e53935;
+  opacity: 0.8;
+  background: #fff5f5;
+}
+
+.item-reserva[data-status="aprovada"] {
+  border-left-color: var(--verde);
+  background: #f8fff8;
+}
+
+.item-reserva[data-status="pendente"] {
+  border-left-color: var(--laranja);
+  background: #fffaf0;
+}
+
+/* Informações da reserva */
+.reserva-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.reserva-info strong {
+  color: var(--verde);
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.reserva-data {
+  display: block;
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+.reserva-observacao {
+  display: block;
+  color: #777;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid var(--laranja-claro);
+}
+
+/* Status da reserva */
+.reserva-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.8rem;
+  min-width: 140px;
+}
+
+.status {
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.status.aprovada {
+  background: var(--verde);
+  color: white;
+  box-shadow: 0 2px 4px rgba(46, 139, 87, 0.3);
+}
+
+.status.pendente {
+  background: var(--laranja);
+  color: white;
+  box-shadow: 0 2px 4px rgba(249, 115, 22, 0.3);
+}
+
+.status.cancelada {
+  background: #e53935;
+  color: white;
+  box-shadow: 0 2px 4px rgba(229, 57, 53, 0.3);
+}
+
+/* Botão de cancelar */
+.btn-cancelar {
+  background: none;
+  border: 2px solid #ff6b6b;
+  color: #ff6b6b;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  min-width: 100px;
+}
+
+.btn-cancelar:hover {
+  background: #ff6b6b;
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 3px 8px rgba(255, 107, 107, 0.3);
+}
+
+.btn-cancelar:active {
+  transform: scale(0.95);
+}
+
+/* Estado vazio */
+#listaReservas:empty::before {
+  content: "📝 Nenhum pedido realizado ainda. Faça seu primeiro pedido!";
+  display: block;
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  padding: 3rem 2rem;
+  background: #f9f9f9;
+  border-radius: 12px;
+  border: 2px dashed #ddd;
+  font-size: 1.1rem;
+  margin: 1rem 0;
+}
+
+/* --- FOOTER --- */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+  border-top: 3px dashed var(--laranja);
+  color: #777;
+  background: var(--branco);
+}
+
+/* Adicionar ao CSS */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.metrica-card {
+    background: linear-gradient(135deg, var(--branco) 0%, #f8f9fa 100%);
+    border: 2px solid var(--laranja-claro);
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.metrica-card:hover {
+    transform: translateY(-5px);
+}
+
+
+.metrica-info h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--cinza);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.metrica-valor {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--verde);
+    display: block;
+}
+
+.metrica-variacao {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+}
+
+.metrica-variacao.positiva {
+    background: #d4edda;
+    color: #155724;
+}
+
+.metrica-variacao.negativa {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.dashboard-acoes {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px dashed var(--laranja-claro);
+}
+
+.acoes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.acao-btn {
+    background: var(--branco);
+    border: 2px solid var(--verde);
+    color: var(--verde);
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.acao-btn:hover {
+    background: var(--verde);
+    color: var(--branco);
+    transform: scale(1.05);
+}
+
+/* Mostrar dashboard apenas para admins */
+body:not(.admin) #secDashboard {
+    display: none !important;
+}
+
+body.admin #secDashboard {
+    display: block !important;
+}
+
+/* ===========================
+   TOAST — Sistema de Feedback
+   TechTina 🍊💚
+   =========================== */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--verde);
+  color: var(--branco);
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 9999;
+  text-align: center;
+  min-width: 300px;
+  max-width: 90vw;
+  backdrop-filter: blur(10px);
+}
+
+#toast.visivel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+/* Cores de feedback */
+#toast.ok {
+  background: linear-gradient(135deg, var(--laranja) 0%, var(--verde) 100%);
+  color: var(--branco);
+}
+
+#toast.warn {
+  background: #ffb74d;
+  color: #000;
+  border: 2px solid #ff9800;
+}
+
+#toast.err {
+  background: #e53935;
+  color: #fff;
+  border: 2px solid #c62828;
+}
+
+/* Grid para formulários */
+.grade.duas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.grade.duas button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+  header .container {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .secaoHero {
+    flex-direction: column;
+  }
+  
+  .gradeEntidades {
+    grid-template-columns: 1fr;
+  }
+  
+  .acoesNav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  /* Responsividade para itens de reserva */
+  .item-reserva {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .reserva-status {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .status {
+    min-width: 100px;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .grade.duas {
+    grid-template-columns: 1fr;
+  }
+  
+  #toast {
+    min-width: 280px;
+    font-size: 0.9rem;
+    padding: 12px 20px;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reserva-status {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .btn-cancelar {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .reserva-info strong {
+    font-size: 1.1rem;
+  }
+  
+  .reserva-observacao {
+    font-size: 0.85rem;
+  }
+  
+  main.container {
+    width: 95%;
+  }
+}
+
+/* ================================
+   SPRINT 3 — adições TechTina
+   ================================ */
+
+/* Badges de status refinadas */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 2px solid rgba(148, 163, 184, 0.25);
+    background: var(--branco);
+    color: var(--cinza);
+}
+
+.badge.ok {
+    border-color: rgba(34, 197, 94, 0.5);
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.badge.warn {
+    border-color: rgba(245, 158, 11, 0.5);
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.badge.err {
+    border-color: rgba(239, 68, 68, 0.5);
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* Items do histórico clicáveis para cancelar */
+#listaReservas .item-reserva {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#listaReservas .item-reserva:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+#listaReservas .item-reserva[aria-disabled="true"] {
+    cursor: default;
+    opacity: 0.7;
+    transform: none;
+}
+
+#listaReservas .item-reserva[aria-disabled="true"]:hover {
+    transform: none;
+    box-shadow: 0 3px 8px var(--sombra);
+}
+
+/* Estados de conflito nos formulários */
+.conflito-detected {
+    border-color: #e53935 !important;
+    background: #fff5f5 !important;
+    animation: pulse-warn 0.5s ease-in-out;
+}
+
+/* ✅ NOVO: Estilos para botões de administrador */
+.botoes-admin {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.btn-aprovar, .btn-rejeitar {
+    background: none;
+    border: 2px solid;
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-aprovar {
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+.btn-aprovar:hover {
+    background: var(--verde);
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-rejeitar {
+    border-color: #e53935;
+    color: #e53935;
+}
+
+.btn-rejeitar:hover {
+    background: #e53935;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ✅ NOVO: Estilo para informações do usuário */
+.reserva-usuario {
+    display: block;
+    color: #666;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+/* ✅ NOVO: Destaque para pedidos pendentes em modo admin */
+body.admin .item-reserva[data-status="pendente"] {
+    border-left: 5px solid #ff9800;
+    background: #fffaf0;
+    box-shadow: 0 3px 10px rgba(255, 152, 0, 0.2);
+}
+
+@keyframes pulse-warn {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* Indicador de horário automático */
+.horario-automatico {
+    font-size: 0.8rem;
+    color: var(--verde);
+    font-style: italic;
+    margin-top: 0.2rem;
+}
+
+/* Status aprimorados */
+.status.cancelada {
+    background: #e53935 !important;
+}
+
+/* Responsividade para os novos elementos */
+@media (max-width: 768px) {
+    .badge {
+        font-size: 0.8rem;
+        padding: 3px 10px;
+    }
+    
+    .item-reserva {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .reserva-status {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* Animações */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.item-reserva {
+  animation: slideIn 0.4s ease-out;
+}
+
+/* Estados de foco para acessibilidade */
+.botao:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.btn-cancelar:focus-visible {
+    outline: 3px solid var(--laranja);
+    outline-offset: 2px;
+}
