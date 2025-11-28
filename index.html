@@ -21,6 +21,10 @@
       <div class="acoesNav">
         <a class="botao" href="#secLogin">Entrar</a>
         <a class="botao botaoPrimario" href="#secPesquisa">Novo Pedido</a>
+        <a class="botao" href="#secCarrinho" style="position: relative;">
+          🛒 Carrinho
+          <span class="carrinho-contador" id="contadorCarrinhoHeader">0</span>
+        </a>
       </div>
     </div>
   </header>
@@ -61,40 +65,41 @@
       </div>
 
       <div class="cartaoHero">
-  <h3>Status do sistema — <strong>TechTina BETA v3.0</strong></h3>
-  <p class="textoMutado">Ambiente <strong>DEMO</strong>. Agora com validações avançadas, conflitos por horário e persistência real.</p>
+        <h3>Status do sistema — <strong>TechTina BETA v3.0</strong></h3>
+        <p class="textoMutado">Ambiente <strong>DEMO</strong>. Agora com sistema de carrinho, múltiplos pedidos e confirmação em lote.</p>
 
-  <ul class="textoMutado">
-    <li>✅ <strong>Login com persistência de sessão</strong> (volta automática após refresh)</li>
-    <li>✅ <strong>Modo Administrador</strong> (Tio/Tia/Admin) com aprovação e rejeição de pedidos</li>
-    <li>✅ <strong>Banco de dados local (localStorage)</strong> com estrutura real de recursos, usuários e pedidos</li>
-    <li>✅ <strong>Histórico completo de pedidos</strong> — com ordenação inteligente</li>
-    <li>✅ <strong>Janela de conflito de 5 minutos</strong> para evitar reservas simultâneas</li>
-    <li>✅ <strong>Toast atualizado</strong> — estados: sucesso, aviso e erro</li>
-    <li>🆕 <strong>Validação de datas especiais:</strong> feriados, finais de semana e dias passados</li>
-    <li>🆕 <strong>Validação de horário comercial</strong> — cantina aberta apenas das 7h às 18h</li>
-    <li>🆕 <strong>Avisos importantes da cantina</strong> — área dinâmica com feriados, lembretes e eventos</li>
-    <li>🆕 <strong>Cancelamento de pedidos aprimorado</strong> — sem recancelamento</li>
-    <li>🆕 <strong>Admin pode aprovar ou rejeitar pedidos pendentes</strong> diretamente na lista</li>
-    <li>🆕 <strong>Interface refinada e mais acessível</strong> — aria-live, aria-current e aria-invalid</li>
-    <li>🍊 <strong>Equipe TechTina:</strong> Bernardo, Guilherme, Izadora, Pedro e Rafaela</li>
-  </ul>
+        <ul class="textoMutado">
+          <li>✅ <strong>Login com persistência de sessão</strong> (volta automática após refresh)</li>
+          <li>✅ <strong>Modo Administrador</strong> (Tio/Tia/Admin) com aprovação e rejeição de pedidos</li>
+          <li>✅ <strong>Banco de dados local (localStorage)</strong> com estrutura real de recursos, usuários e pedidos</li>
+          <li>✅ <strong>Sistema de carrinho completo</strong> — adicione múltiplos itens antes de confirmar</li>
+          <li>✅ <strong>Cálculo automático de valor total</strong> — veja o preço antes de finalizar</li>
+          <li>✅ <strong>Histórico completo de pedidos</strong> — com ordenação inteligente</li>
+          <li>✅ <strong>Janela de conflito de 5 minutos</strong> para evitar reservas simultâneas</li>
+          <li>✅ <strong>Toast atualizado</strong> — estados: sucesso, aviso e erro</li>
+          <li>🆕 <strong>Validação de datas especiais:</strong> feriados, finais de semana e dias passados</li>
+          <li>🆕 <strong>Validação de horário comercial</strong> — cantina aberta apenas das 7h às 18h</li>
+          <li>🆕 <strong>Avisos importantes da cantina</strong> — área dinâmica com feriados, lembretes e eventos</li>
+          <li>🆕 <strong>Cancelamento de pedidos aprimorado</strong> — sem recancelamento</li>
+          <li>🆕 <strong>Admin pode aprovar ou rejeitar pedidos pendentes</strong> diretamente na lista</li>
+          <li>🆕 <strong>Interface refinada e mais acessível</strong> — aria-live, aria-current e aria-invalid</li>
+          <li>🍊 <strong>Equipe TechTina:</strong> Bernardo, Guilherme, Izadora, Pedro e Rafaela</li>
+        </ul>
 
-  <h4 class="textoMutado" style="margin-top: 1em;">🧃 Próximas etapas — Sprint 04:</h4>
-  <ul class="textoMutado">
-    <li>📦 Integração com <strong>banco de dados MySQL real</strong> — persistência definitiva</li>
-    <li>📊 Dashboard administrativo com <strong>gráficos de vendas</strong>, itens mais pedidos e horários de pico</li>
-    <li>💳 Sistema de <strong>pagamentos simulados</strong> (Pix e Cartão) integrado ao pedido</li>
-    <li>🔐 <strong>Criptografia de senha</strong> + sessão segura</li>
-    <li>🧑‍💻 Permissões avançadas (cliente / admin / atendente)</li>
-    <li>🍽️ Gestão de estoque com <strong>quantidades e baixa automática</strong></li>
-    <li>📱 <strong>TechTina Pocket (modo mobile)</strong> totalmente otimizado</li>
-    <li>🔔 <strong>Notificações push</strong> — alertas em tempo real para novos pedidos</li>
-    <li>🌐 API pública do cardápio — para integração com apps externos</li>
-    <li>🔄 <strong>Backup em nuvem</strong> — sincronização entre dispositivos</li>
-  </ul>
-</div>
-
+        <h4 class="textoMutado" style="margin-top: 1em;">🧃 Próximas etapas — Sprint 04:</h4>
+        <ul class="textoMutado">
+          <li>📦 Integração com <strong>banco de dados MySQL real</strong> — persistência definitiva</li>
+          <li>📊 Dashboard administrativo com <strong>gráficos de vendas</strong>, itens mais pedidos e horários de pico</li>
+          <li>💳 Sistema de <strong>pagamentos simulados</strong> (Pix e Cartão) integrado ao pedido</li>
+          <li>🔐 <strong>Criptografia de senha</strong> + sessão segura</li>
+          <li>🧑‍💻 Permissões avançadas (cliente / admin / atendente)</li>
+          <li>🍽️ Gestão de estoque com <strong>quantidades e baixa automática</strong></li>
+          <li>📱 <strong>TechTina Pocket (modo mobile)</strong> totalmente otimizado</li>
+          <li>🔔 <strong>Notificações push</strong> — alertas em tempo real para novos pedidos</li>
+          <li>🌐 API pública do cardápio — para integração com apps externos</li>
+          <li>🔄 <strong>Backup em nuvem</strong> — sincronização entre dispositivos</li>
+        </ul>
+      </div>
     </section>
 
     <section class="gradeEntidades">
@@ -160,17 +165,56 @@
       </form>
     </section>
 
-    <!-- SOLICITAÇÃO -->
-    <section id="secSolicitar" class="cartao" aria-labelledby="titSolicitar">
-      <h2 id="titSolicitar">Confirmar pedido</h2>
-      <form id="formSolicitar" class="grade">
-        <label>
-          Observações
-          <input id="campoJustificativa" name="justificativa" placeholder="Ex: sem maionese, bebida gelada..." required>
-        </label>
-        <button class="botao botaoPrimario" type="submit">Finalizar Pedido</button>
-      </form>
-      <p class="textoMutado">Pedidos de funcionários (contendo "Tio/Tia") são aprovados automaticamente.</p>
+     <!-- CARRINHO -->
+    <section id="secCarrinho" class="cartao" aria-labelledby="titCarrinho" style="display: none;">
+      <h2 id="titCarrinho">🛒 Meu Carrinho</h2>
+      
+      <div class="carrinho-container">
+        <div class="carrinho-header">
+          <h3>📋 Itens do Pedido</h3>
+          <span class="carrinho-contador" id="contadorCarrinho">0</span>
+        </div>
+
+        <!-- Formulário para adicionar observações -->
+        <form id="formCarrinho" class="form-carrinho">
+          <label>
+            Observações para este item
+            <input id="campoJustificativaCarrinho" name="justificativa" 
+                  placeholder="Ex: sem maionese, bebida gelada..." required>
+          </label>
+          <button class="btn-adicionar-carrinho" type="submit">
+            ➕ Adicionar ao Carrinho
+          </button>
+        </form>
+
+        <!-- Lista de itens no carrinho -->
+        <ul id="listaCarrinho" class="lista-carrinho" aria-live="polite"></ul>
+
+        <!-- Resumo e ações -->
+        <div class="carrinho-resumo">
+          <div class="resumo-linha">
+            <span>Total do pedido:</span>
+            <span class="resumo-total" id="totalCarrinho">R$ 0,00</span>
+          </div>
+          
+          <div class="carrinho-acoes">
+            <button class="btn-carrinho btn-adicionar-mais" id="btnAdicionarMais" type="button">
+              🔄 Adicionar Mais Itens
+            </button>
+            <button class="btn-carrinho btn-confirmar" id="btnConfirmarPedidos" type="button">
+              ✅ Confirmar Pedidos
+            </button>
+            <button class="btn-carrinho btn-limpar" id="btnLimparCarrinho" type="button">
+              🗑️ Limpar Carrinho
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <p class="textoMutado">
+        💡 <strong>Dica:</strong> Adicione quantos itens quiser! Todos serão confirmados juntos.
+        Pedidos de funcionários (Tio/Tia) são aprovados automaticamente.
+      </p>
     </section>
 
     <!-- HISTÓRICO -->
@@ -231,7 +275,7 @@
     <footer>
       <div class="container">
         <small class="textoMutado">
-          🍊 TechTina — Sistema de Pedidos da Cantina Escolar · Sprint 03 · localStorage → Conflitos → Login melhorado → Pedido efetuado
+          🍊 TechTina — Sistema de Pedidos da Cantina Escolar · Sprint 03 · Carrinho → Múltiplos Pedidos → Confirmação em Lote
         </small>
       </div>
     </footer>

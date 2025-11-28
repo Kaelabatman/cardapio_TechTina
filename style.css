@@ -74,6 +74,12 @@ header h1 {
   font-weight: 700;
 }
 
+.acoesNav {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
 .acoesNav a {
   text-decoration: none;
   padding: 0.6rem 1.1rem;
@@ -81,6 +87,7 @@ header h1 {
   font-weight: 600;
   transition: 0.3s ease;
   border: 2px solid transparent;
+  position: relative;
 }
 
 .acoesNav .botao {
@@ -443,97 +450,391 @@ footer {
   background: var(--branco);
 }
 
-/* Adicionar ao CSS */
+/* ============================
+   ESTILOS DO CARRINHO
+   TechTina 🛒🍊
+   ============================ */
+
+/* Header com contador do carrinho */
+.carrinho-contador {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--laranja);
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Container do carrinho */
+.carrinho-container {
+  background: var(--branco);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px var(--sombra);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.carrinho-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--laranja-claro);
+}
+
+.carrinho-header h3 {
+  color: var(--verde);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Lista de itens do carrinho */
+.lista-carrinho {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.item-carrinho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+  border-left: 4px solid var(--laranja);
+  transition: all 0.3s ease;
+}
+
+.item-carrinho:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.carrinho-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.carrinho-info strong {
+  color: var(--verde);
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.carrinho-data {
+  display: block;
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.carrinho-observacao {
+  display: block;
+  color: #777;
+  font-size: 0.85rem;
+  font-style: italic;
+  background: #fff;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border-left: 3px solid var(--laranja-claro);
+}
+
+.carrinho-preco {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-width: 100px;
+}
+
+.preco {
+  font-weight: bold;
+  color: var(--verde);
+  font-size: 1.1rem;
+}
+
+.btn-remover {
+  background: none;
+  border: 2px solid #e53935;
+  color: #e53935;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-remover:hover {
+  background: #e53935;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Carrinho vazio */
+.carrinho-vazio {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #888;
+}
+
+.carrinho-vazio span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.carrinho-vazio p {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.carrinho-vazio small {
+  font-size: 0.9rem;
+  color: #999;
+}
+
+/* Resumo do carrinho */
+.carrinho-resumo {
+  background: linear-gradient(135deg, #fffaf3 0%, #fff5e6 100%);
+  border: 2px solid var(--laranja-claro);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.resumo-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #ddd;
+}
+
+.resumo-total {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--verde);
+}
+
+/* Ações do carrinho */
+.carrinho-acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn-carrinho {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-adicionar-mais {
+  background: var(--branco);
+  border: 2px solid var(--verde);
+  color: var(--verde);
+}
+
+.btn-adicionar-mais:hover {
+  background: var(--verde);
+  color: var(--branco);
+  transform: scale(1.05);
+}
+
+.btn-confirmar {
+  background: linear-gradient(90deg, var(--laranja) 0%, var(--verde) 100%);
+  color: var(--branco);
+}
+
+.btn-confirmar:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.btn-limpar {
+  grid-column: 1 / -1;
+  background: none;
+  border: 2px solid #e53935;
+  color: #e53935;
+}
+
+.btn-limpar:hover {
+  background: #e53935;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Formulário do carrinho */
+.form-carrinho {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 2px dashed var(--laranja-claro);
+}
+
+.form-carrinho label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.form-carrinho input {
+  width: 100%;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.8rem;
+  font-size: 1rem;
+  transition: 0.2s ease;
+  background: var(--branco);
+}
+
+.form-carrinho input:focus {
+  border-color: var(--laranja);
+  outline: none;
+  background: #fff9f2;
+}
+
+.btn-adicionar-carrinho {
+  width: 100%;
+  background: linear-gradient(90deg, var(--laranja) 0%, var(--verde) 100%);
+  color: var(--branco);
+  border: none;
+  border-radius: 25px;
+  padding: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.btn-adicionar-carrinho:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* ===========================
+   DASHBOARD ADMIN
+   =========================== */
 .dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-    margin: 1.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
 }
 
 .metrica-card {
-    background: linear-gradient(135deg, var(--branco) 0%, #f8f9fa 100%);
-    border: 2px solid var(--laranja-claro);
-    border-radius: 15px;
-    padding: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
+  background: linear-gradient(135deg, var(--branco) 0%, #f8f9fa 100%);
+  border: 2px solid var(--laranja-claro);
+  border-radius: 15px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
 }
 
 .metrica-card:hover {
-    transform: translateY(-5px);
+  transform: translateY(-5px);
 }
 
+.metrica-icon {
+  font-size: 2rem;
+}
 
 .metrica-info h3 {
-    margin: 0 0 0.5rem 0;
-    color: var(--cinza);
-    font-size: 0.9rem;
-    font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: var(--cinza);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .metrica-valor {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--verde);
-    display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--verde);
+  display: block;
 }
 
 .metrica-variacao {
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 0.2rem 0.5rem;
-    border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
 }
 
 .metrica-variacao.positiva {
-    background: #d4edda;
-    color: #155724;
+  background: #d4edda;
+  color: #155724;
 }
 
 .metrica-variacao.negativa {
-    background: #f8d7da;
-    color: #721c24;
+  background: #f8d7da;
+  color: #721c24;
 }
 
 .dashboard-acoes {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 2px dashed var(--laranja-claro);
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px dashed var(--laranja-claro);
 }
 
 .acoes-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
 .acao-btn {
-    background: var(--branco);
-    border: 2px solid var(--verde);
-    color: var(--verde);
-    padding: 1rem;
-    text-align: center;
-    transition: all 0.3s ease;
+  background: var(--branco);
+  border: 2px solid var(--verde);
+  color: var(--verde);
+  padding: 1rem;
+  text-align: center;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-weight: 600;
 }
 
 .acao-btn:hover {
-    background: var(--verde);
-    color: var(--branco);
-    transform: scale(1.05);
+  background: var(--verde);
+  color: var(--branco);
+  transform: scale(1.05);
 }
 
 /* Mostrar dashboard apenas para admins */
 body:not(.admin) #secDashboard {
-    display: none !important;
+  display: none !important;
 }
 
 body.admin #secDashboard {
-    display: block !important;
+  display: block !important;
 }
 
 /* ===========================
@@ -587,6 +888,146 @@ body.admin #secDashboard {
   border: 2px solid #c62828;
 }
 
+/* ================================
+   SPRINT 3 — ADIÇÕES TECHTINA
+   ================================ */
+
+/* Badges de status refinadas */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 2px solid rgba(148, 163, 184, 0.25);
+  background: var(--branco);
+  color: var(--cinza);
+}
+
+.badge.ok {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.badge.warn {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.badge.err {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+/* Botões de administrador */
+.botoes-admin {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.btn-aprovar, .btn-rejeitar {
+  background: none;
+  border: 2px solid;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-aprovar {
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.btn-aprovar:hover {
+  background: var(--verde);
+  color: white;
+  transform: scale(1.05);
+}
+
+.btn-rejeitar {
+  border-color: #e53935;
+  color: #e53935;
+}
+
+.btn-rejeitar:hover {
+  background: #e53935;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Informações do usuário */
+.reserva-usuario {
+  display: block;
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+/* Destaque para pedidos pendentes em modo admin */
+body.admin .item-reserva[data-status="pendente"] {
+  border-left: 5px solid #ff9800;
+  background: #fffaf0;
+  box-shadow: 0 3px 10px rgba(255, 152, 0, 0.2);
+}
+
+/* Estados de conflito nos formulários */
+.conflito-detected {
+  border-color: #e53935 !important;
+  background: #fff5f5 !important;
+  animation: pulse-warn 0.5s ease-in-out;
+}
+
+@keyframes pulse-warn {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* Indicador de horário automático */
+.horario-automatico {
+  font-size: 0.8rem;
+  color: var(--verde);
+  font-style: italic;
+  margin-top: 0.2rem;
+}
+
+/* Animações */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.item-reserva {
+  animation: slideIn 0.4s ease-out;
+}
+
+/* Estados de foco para acessibilidade */
+.botao:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.btn-cancelar:focus-visible,
+.btn-aprovar:focus-visible,
+.btn-rejeitar:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 2px;
+}
+
 /* Grid para formulários */
 .grade.duas {
   display: grid;
@@ -608,19 +1049,17 @@ body.admin #secDashboard {
     text-align: center;
   }
   
+  .acoesNav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
   .secaoHero {
     flex-direction: column;
   }
   
   .gradeEntidades {
     grid-template-columns: 1fr;
-  }
-  
-  .acoesNav {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
   }
   
   /* Responsividade para itens de reserva */
@@ -645,7 +1084,42 @@ body.admin #secDashboard {
     padding: 0.4rem 0.8rem;
   }
   
+  .botoes-admin {
+    justify-content: center;
+  }
+  
+  /* Responsividade para carrinho */
+  .carrinho-acoes {
+    grid-template-columns: 1fr;
+  }
+  
+  .item-carrinho {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .carrinho-preco {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+  }
+  
+  .carrinho-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
   .grade.duas {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .acoes-grid {
     grid-template-columns: 1fr;
   }
   
@@ -676,191 +1150,24 @@ body.admin #secDashboard {
     font-size: 0.85rem;
   }
   
+  .carrinho-container {
+    padding: 1rem;
+  }
+  
+  .carrinho-resumo {
+    padding: 1rem;
+  }
+  
+  .resumo-total {
+    font-size: 1.1rem;
+  }
+  
   main.container {
     width: 95%;
   }
-}
-
-/* ================================
-   SPRINT 3 — adições TechTina
-   ================================ */
-
-/* Badges de status refinadas */
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    border: 2px solid rgba(148, 163, 184, 0.25);
-    background: var(--branco);
-    color: var(--cinza);
-}
-
-.badge.ok {
-    border-color: rgba(34, 197, 94, 0.5);
-    background: #f0fdf4;
-    color: #166534;
-}
-
-.badge.warn {
-    border-color: rgba(245, 158, 11, 0.5);
-    background: #fffbeb;
-    color: #92400e;
-}
-
-.badge.err {
-    border-color: rgba(239, 68, 68, 0.5);
-    background: #fef2f2;
-    color: #991b1b;
-}
-
-/* Items do histórico clicáveis para cancelar */
-#listaReservas .item-reserva {
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-#listaReservas .item-reserva:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-}
-
-#listaReservas .item-reserva[aria-disabled="true"] {
-    cursor: default;
-    opacity: 0.7;
-    transform: none;
-}
-
-#listaReservas .item-reserva[aria-disabled="true"]:hover {
-    transform: none;
-    box-shadow: 0 3px 8px var(--sombra);
-}
-
-/* Estados de conflito nos formulários */
-.conflito-detected {
-    border-color: #e53935 !important;
-    background: #fff5f5 !important;
-    animation: pulse-warn 0.5s ease-in-out;
-}
-
-/* ✅ NOVO: Estilos para botões de administrador */
-.botoes-admin {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-}
-
-.btn-aprovar, .btn-rejeitar {
-    background: none;
-    border: 2px solid;
-    border-radius: 8px;
-    padding: 0.4rem 0.8rem;
+  
+  .badge {
     font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.btn-aprovar {
-    border-color: var(--verde);
-    color: var(--verde);
-}
-
-.btn-aprovar:hover {
-    background: var(--verde);
-    color: white;
-    transform: scale(1.05);
-}
-
-.btn-rejeitar {
-    border-color: #e53935;
-    color: #e53935;
-}
-
-.btn-rejeitar:hover {
-    background: #e53935;
-    color: white;
-    transform: scale(1.05);
-}
-
-/* ✅ NOVO: Estilo para informações do usuário */
-.reserva-usuario {
-    display: block;
-    color: #666;
-    font-size: 0.85rem;
-    margin-bottom: 0.3rem;
-    font-weight: 500;
-}
-
-/* ✅ NOVO: Destaque para pedidos pendentes em modo admin */
-body.admin .item-reserva[data-status="pendente"] {
-    border-left: 5px solid #ff9800;
-    background: #fffaf0;
-    box-shadow: 0 3px 10px rgba(255, 152, 0, 0.2);
-}
-
-@keyframes pulse-warn {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.02); }
-    100% { transform: scale(1); }
-}
-
-/* Indicador de horário automático */
-.horario-automatico {
-    font-size: 0.8rem;
-    color: var(--verde);
-    font-style: italic;
-    margin-top: 0.2rem;
-}
-
-/* Status aprimorados */
-.status.cancelada {
-    background: #e53935 !important;
-}
-
-/* Responsividade para os novos elementos */
-@media (max-width: 768px) {
-    .badge {
-        font-size: 0.8rem;
-        padding: 3px 10px;
-    }
-    
-    .item-reserva {
-        flex-direction: column;
-        gap: 1rem;
-    }
-    
-    .reserva-status {
-        width: 100%;
-        flex-direction: row;
-        justify-content: space-between;
-    }
-}
-
-/* Animações */
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
+    padding: 3px 10px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.item-reserva {
-  animation: slideIn 0.4s ease-out;
-}
-
-/* Estados de foco para acessibilidade */
-.botao:focus-visible,
-input:focus-visible,
-select:focus-visible,
-.btn-cancelar:focus-visible {
-    outline: 3px solid var(--laranja);
-    outline-offset: 2px;
 }

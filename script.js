@@ -128,7 +128,8 @@ function dadosDoForm(form) {
     return Object.fromEntries(new FormData(form).entries());
 }
 
-let usuarioAtual = null;
+// ✅ CORREÇÃO: usuarioAtual agora é global para acesso pelo storage.js
+window.usuarioAtual = null;
 let ultimoFiltroPesquisa = null;
 
 // ====== MENU ATIVO ======
@@ -136,6 +137,19 @@ const menuLinks = document.querySelectorAll('.menu a, header .acoesNav a');
 
 function atualizarMenuAtivo() {
     const hash = location.hash || '#secLogin';
+    
+    // Esconder todas as seções primeiro
+    document.querySelectorAll('main section.cartao').forEach(sec => {
+        sec.style.display = 'none';
+    });
+    
+    // Mostrar apenas a seção ativa
+    const secAtiva = document.querySelector(hash);
+    if (secAtiva) {
+        secAtiva.style.display = 'block';
+    }
+    
+    // Atualizar menu
     menuLinks.forEach(a => {
         const ativo = a.getAttribute('href') === hash;
         a.setAttribute('aria-current', ativo ? 'true' : 'false');
@@ -213,7 +227,8 @@ function inicializarLogin() {
         }
 
         const isAdmin = /Tio|Tia|Admin/i.test(usuario);
-        usuarioAtual = {
+        // ✅ CORREÇÃO: Atualizar a variável global
+        window.usuarioAtual = {
             login: usuario,
             admin: isAdmin,
             timestamp: new Date().toISOString()
@@ -222,27 +237,14 @@ function inicializarLogin() {
         // Adicionar classe admin ao body se for administrador
         if (isAdmin) {
             document.body.classList.add('admin');
-            mostrarToast(`🍽️ Bem-vindo(a), ${usuarioAtual.login}! (Modo Administrador)`, 'ok');
-            
-            // ✅ NOVO: Recarregar histórico para mostrar botões de aprovação
-            setTimeout(() => {
-                carregarHistorico();
-                if (typeof Dashboard !== 'undefined') {
-                    Dashboard.carregarMetricas();
-                }
-            }, 500);
+            mostrarToast(`🍽️ Bem-vindo(a), ${window.usuarioAtual.login}! (Modo Administrador)`, 'ok');
         } else {
             document.body.classList.remove('admin');
-            mostrarToast(`🍽️ Bem-vindo(a), ${usuarioAtual.login}!`, 'ok');
-            
-            // Recarregar histórico para usuário comum
-            setTimeout(() => {
-                carregarHistorico();
-            }, 500);
+            mostrarToast(`🍽️ Bem-vindo(a), ${window.usuarioAtual.login}!`, 'ok');
         }
 
         try {
-            localStorage.setItem('techtina_usuario', JSON.stringify(usuarioAtual));
+            localStorage.setItem('techtina_usuario', JSON.stringify(window.usuarioAtual));
         } catch (e) {
             console.warn('Não foi possível salvar no localStorage');
         }
@@ -251,7 +253,6 @@ function inicializarLogin() {
         atualizarMenuAtivo();
     });
 }
-
 
 // SPRINT 3: Adiciona 5 minutos ao horário "HH:MM" para fim padrão
 function adicionar5Minutos(hhmm) {
@@ -262,7 +263,7 @@ function adicionar5Minutos(hhmm) {
     return d.toTimeString().slice(0, 5);
 }
 
-// PESQUISAR LANCHES COM CONFLITO (5 MINUTOS)
+// PESQUISAR LANCHES COM CONFLITO (5 MINUTOS) - AGORA ADICIONA AO CARRINHO
 function inicializarPesquisa() {
     const formPesquisa = document.getElementById('formPesquisa');
     if (!formPesquisa) return;
@@ -270,7 +271,7 @@ function inicializarPesquisa() {
     formPesquisa.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        if (!usuarioAtual) {
+        if (!window.usuarioAtual) {
             mostrarToast('Faça login antes de pesquisar.', 'warn');
             location.hash = '#secLogin';
             atualizarMenuAtivo();
@@ -307,92 +308,114 @@ function inicializarPesquisa() {
             return;
         }
 
+        // ✅ NOVO: Obter informações do recurso para o carrinho
+        const recursosMap = mapRecursos();
+        const recursoInfo = repo.get(DB_KEYS.recursos).find(r => r.id === recursoId);
+        
+        if (!recursoInfo) {
+            mostrarToast('Erro: recurso não encontrado.', 'err');
+            return;
+        }
+
+        // ✅ NOVO: Armazenar dados para o carrinho
         ultimoFiltroPesquisa = {
             recurso: recursoId,
+            recursoNome: recursoInfo.nome,
+            preco: recursoInfo.preco,
             data,
             hora: horaInicio
         };
 
-        const recursosMap = mapRecursos();
         const nomeRecurso = recursosMap[recursoId] || `Recurso ${recursoId}`;
         const quando = new Date(`${data}T${hora}`).toLocaleString('pt-BR');
         mostrarToast(`✅ Disponível! ${nomeRecurso} em ${quando} (janela de 5 minutos)`, 'ok');
-        location.hash = '#secSolicitar';
+        
+        // ✅ NOVO: Ir para a seção de carrinho em vez de solicitação direta
+        location.hash = '#secCarrinho';
         atualizarMenuAtivo();
     });
 }
 
-// SOLICITAR PEDIDO COM PERSISTÊNCIA (5 MINUTOS)
-function inicializarSolicitacao() {
-    const formSolicitar = document.getElementById('formSolicitar');
-    if (!formSolicitar) return;
+// ✅ NOVO: SISTEMA DE CARRINHO
+function inicializarCarrinho() {
+    const formCarrinho = document.getElementById('formCarrinho');
+    const btnAdicionarMais = document.getElementById('btnAdicionarMais');
+    const btnConfirmarPedidos = document.getElementById('btnConfirmarPedidos');
+    const btnLimparCarrinho = document.getElementById('btnLimparCarrinho');
 
-    formSolicitar.addEventListener('submit', (e) => {
+    if (!formCarrinho) {
+        console.error('❌ Formulário do carrinho não encontrado!');
+        return;
+    }
+
+    console.log('🛒 Inicializando sistema de carrinho...');
+
+    // Adicionar item ao carrinho
+    formCarrinho.addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!usuarioAtual) {
-            mostrarToast('Faça login antes de solicitar.', 'warn');
-            location.hash = '#secLogin';
-            atualizarMenuAtivo();
-            return;
-        }
+        
         if (!ultimoFiltroPesquisa) {
-            mostrarToast('Pesquise a disponibilidade antes de solicitar.', 'warn');
+            mostrarToast('Pesquise a disponibilidade antes de adicionar ao carrinho.', 'warn');
             location.hash = '#secPesquisa';
             atualizarMenuAtivo();
             return;
         }
 
-        const { justificativa } = dadosDoForm(formSolicitar);
+        const { justificativa } = dadosDoForm(formCarrinho);
         if (!justificativa || justificativa.trim().length < 3) {
             mostrarToast('Descreva as observações do pedido (mín. 3 caracteres).', 'warn');
             return;
         }
 
-        // SPRINT 3: Monta objeto completo para persistir
-        const recursoId = Number(ultimoFiltroPesquisa.recurso);
-        const data = ultimoFiltroPesquisa.data;
-        const horaInicio = ultimoFiltroPesquisa.hora;
-        const horaFim = adicionar5Minutos(horaInicio);
-
-        console.log('💾 CONFIRMAÇÃO FINAL - Verificando conflito antes de salvar:', {
-            recursoId, data, horaInicio, horaFim
-        });
-
-        // Verificação final de conflito
-        if (haConflito({ recursoId, data, horaInicio, horaFim })) {
-            mostrarToast('⛔ Conflito: já existe pedido nesta janela de 5 minutos.', 'err');
-            return;
-        }
-
-        const status = usuarioAtual.admin ? 'aprovada' : 'pendente';
-        const nova = {
-            id: Date.now(),
-            recursoId,
-            usuarioId: usuarioAtual.login,
-            data,
-            horaInicio,
-            horaFim,
+        // Adicionar ao carrinho
+        const itemCarrinho = {
+            ...ultimoFiltroPesquisa,
             justificativa: justificativa.trim(),
-            status,
-            criadoEm: new Date().toISOString()
+            horaFim: adicionar5Minutos(ultimoFiltroPesquisa.hora)
         };
 
-        console.log('💫 SALVANDO NOVA RESERVA:', nova);
-        repo.push(DB_KEYS.reservas, nova);
-        carregarHistorico(); // Atualiza a UI com todos os pedidos
+        window.carrinho.adicionar(itemCarrinho);
+        renderizarCarrinho();
 
-        mostrarToast(
-            status === 'aprovada'
-                ? '✅ Pedido aprovado automaticamente! 🍩 (janela de 5 minutos)'
-                : '⏳ Pedido enviado para análise. (janela de 5 minutos)',
-            'ok'
-        );
+        mostrarToast('✅ Item adicionado ao carrinho!', 'ok');
+        formCarrinho.reset();
 
-        formSolicitar.reset();
-        ultimoFiltroPesquisa = null;
-        location.hash = '#secHistorico';
-        atualizarMenuAtivo();
+        // Manter os dados da pesquisa para próximo item
+        mostrarToast('🛒 Continue adicionando itens ou confirme o pedido.', 'ok');
     });
+
+    // Botão "Adicionar Mais"
+    if (btnAdicionarMais) {
+        btnAdicionarMais.addEventListener('click', () => {
+            location.hash = '#secPesquisa';
+            atualizarMenuAtivo();
+        });
+    }
+
+    // Botão "Confirmar Pedidos"
+    if (btnConfirmarPedidos) {
+        btnConfirmarPedidos.addEventListener('click', () => {
+            const sucesso = window.carrinho.confirmarPedidos();
+            if (sucesso) {
+                location.hash = '#secHistorico';
+                atualizarMenuAtivo();
+            }
+        });
+    }
+
+    // Botão "Limpar Carrinho"
+    if (btnLimparCarrinho) {
+        btnLimparCarrinho.addEventListener('click', () => {
+            if (confirm('Tem certeza que deseja limpar o carrinho?')) {
+                window.carrinho.limpar();
+                renderizarCarrinho();
+                mostrarToast('🧹 Carrinho limpo!', 'warn');
+            }
+        });
+    }
+
+    // Renderizar carrinho inicial
+    renderizarCarrinho();
 }
 
 // BLOQUEAR DATAS
@@ -429,14 +452,15 @@ function restaurarSessao() {
     try {
         const usuarioSalvo = localStorage.getItem('techtina_usuario');
         if (usuarioSalvo) {
-            usuarioAtual = JSON.parse(usuarioSalvo);
+            // ✅ CORREÇÃO: Atualizar a variável global
+            window.usuarioAtual = JSON.parse(usuarioSalvo);
 
             // Restaurar classe admin se necessário
-            if (usuarioAtual.admin) {
+            if (window.usuarioAtual.admin) {
                 document.body.classList.add('admin');
             }
 
-            mostrarToast(`👋 Bem-vindo de volta, ${usuarioAtual.login}!`, 'ok');
+            mostrarToast(`👋 Bem-vindo de volta, ${window.usuarioAtual.login}!`, 'ok');
         }
     } catch (e) {
         console.warn('Não foi possível restaurar sessão');
@@ -445,10 +469,12 @@ function restaurarSessao() {
 
 // INICIALIZAÇÃO
 function inicializarSistema() {
+    console.log('🚀 Inicializando sistema TechTina...');
+    
     inicializarValidacaoRapida();
     inicializarLogin();
     inicializarPesquisa();
-    inicializarSolicitacao();
+    inicializarCarrinho(); // ✅ NOVO: Inicializar carrinho
 
     atualizarAvisos();
     bloquearDiasIndisponiveis();
@@ -461,7 +487,7 @@ function inicializarSistema() {
     window.addEventListener('hashchange', atualizarMenuAtivo);
 
     setTimeout(() => {
-        mostrarToast('Sistema TechTina Sprint 3 iniciado com sucesso! 🍊 (Conflitos: 5 minutos)', 'ok');
+        mostrarToast('Sistema TechTina Sprint 3 iniciado com sucesso! 🍊 (Carrinho + Conflitos: 5 minutos)', 'ok');
     }, 1000);
 }
 
